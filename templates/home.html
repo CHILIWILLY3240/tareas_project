@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Tareas</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .tarea { padding: 10px; margin: 5px 0; }
+        .completada { background: #d4edda; }
+        .pendiente { background: #fff3cd; }
+    </style>
+</head>
+<body>
+    <h1> Lista de Tareas</h1>
+    <p>Total: {{ total_tareas }}</p>
+    
+    {% if tareas %}
+        {% for tarea in tareas %}
+        <div class="tarea {% if tarea.completado %}completada{% else %}pendiente{% endif %}">
+            {{ tarea.titulo }} - 
+            {% if tarea.completado %}TAREA COMPLATADA{% else %}TAREA INCOMPLETA{% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p> ¡No hay tareas!</p>
+    {% endif %}
+</body>
+</html>
